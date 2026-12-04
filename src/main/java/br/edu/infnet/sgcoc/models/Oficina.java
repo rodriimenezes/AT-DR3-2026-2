@@ -1,4 +1,4 @@
-package br.edu.infnet.sgcoc.model;
+package br.edu.infnet.sgcoc.models;
 
 import java.util.Date;
 import java.util.UUID;
