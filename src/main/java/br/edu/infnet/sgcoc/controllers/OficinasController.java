@@ -19,7 +19,7 @@ public class OficinasController {
   @OpenApi(
       path = "/oficinas",
       methods = HttpMethod.GET,
-      description = "Consultar a lista de oficinas cadastradas.",
+      summary = "Consultar a lista de oficinas cadastradas.",
       responses = {
           @OpenApiResponse(
               status = "204",
@@ -45,9 +45,41 @@ public class OficinasController {
   }
 
   @OpenApi(
+      path = "/oficinas/{id}",
+      methods = HttpMethod.GET,
+      summary = "Consultar uma única oficina pelo seu ID.",
+      pathParams = {
+          @OpenApiParam(
+              name = "id",
+              type = Integer.class,
+              description = "ID da oficina."
+          )
+      },
+      responses = {
+          @OpenApiResponse(
+              status = "200",
+              description = "Oficina consultada com sucesso."
+          ),
+          @OpenApiResponse(
+              status = "404",
+              description = "Oficina não encontrada."
+          )
+      }
+  )
+  public void getById(Context ctx) {
+    try {
+      int id = Integer.parseInt(ctx.pathParam("id"));
+      Oficina oficina = oficinasRepository.getById(id);
+      ctx.json(oficina);
+    } catch(NoSuchElementException e) {
+      ctx.status(404);
+    }
+  }
+
+  @OpenApi(
       path = "/oficinas",
       methods = HttpMethod.POST,
-      description = "Inserir uma nova oficina.",
+      summary = "Inserir uma nova oficina.",
       requestBody = @OpenApiRequestBody(
           description = "Dados da nova oficina para cadastro.",
           content = {
