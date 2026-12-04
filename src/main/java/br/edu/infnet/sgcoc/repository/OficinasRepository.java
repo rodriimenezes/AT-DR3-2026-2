@@ -8,7 +8,7 @@ public interface OficinasRepository {
   List<Oficina> getall();
   Oficina getById(int id);
   Oficina insert(Oficina oficina);
-  Oficina alter(Oficina oficina);
+  Oficina alter(int id, Oficina oficina);
   Oficina update(Oficina oficina);
   Oficina removeById(int id);
 }

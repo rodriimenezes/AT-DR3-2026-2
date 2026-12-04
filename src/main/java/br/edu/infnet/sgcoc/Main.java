@@ -1,5 +1,4 @@
 /*
-* TODO: PUT que recebe o identificador do registro na URL e os novos dados no corpo da requisição (JSON com as propriedades atualizadas do item). O endpoint deve atualizar a estrutura em memória e retornar o status 200 OK em caso de sucesso.
 * TODO: DELETE que receba um identificador e remova os dados da estrutura em memória. Retorne o status 204 No Content após a remoção com sucesso.
 */
 
@@ -48,6 +47,8 @@ public class Main {
           post(oficinasCTT::insert);
           path("{id}", () -> {
             get(oficinasCTT::getById);
+            put(oficinasCTT::alter);
+            delete(oficinasCTT::delete);
           });
         });
       });

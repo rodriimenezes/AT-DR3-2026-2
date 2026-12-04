@@ -45,8 +45,17 @@ public class OficinaRepositoryInMemory implements OficinasRepository {
   }
 
   @Override
-  public Oficina alter(Oficina oficina) {
-    return null;
+  public Oficina alter(int id, Oficina oficina) {
+    for(int i = 0; i < oficinas.size(); i++) {
+      Oficina oficinaAntiga = oficinas.get(i);
+      if(oficinaAntiga.getId() == id) {
+        oficinas.remove(i);
+        oficina.setId(oficinaAntiga.getId());
+        oficinas.add(i, oficina);
+        return oficina;
+      }
+    }
+    throw new NoSuchElementException();
   }
 
   @Override
