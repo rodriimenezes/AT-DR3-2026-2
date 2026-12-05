@@ -148,7 +148,7 @@ public class OficinasController {
       Oficina oficinaAlterada = oficinasRepository.alter(id, oficinaNova);
       ctx.status(200).json(oficinaAlterada);
     } catch (NoSuchElementException e) {
-      ctx.status(400);
+      ctx.status(404);
     }
   }
 
@@ -169,8 +169,8 @@ public class OficinasController {
               description = "Oficina deletada com sucesso."
           ),
           @OpenApiResponse(
-              status = "400",
-              description = "Erro ao deletar oficina."
+              status = "404",
+              description = "Oficina não encontrada."
           )
       }
   )
@@ -180,7 +180,7 @@ public class OficinasController {
       Oficina oficinaRemovida = oficinasRepository.removeById(id);
       ctx.status(204).json(oficinaRemovida);
     } catch(NoSuchElementException e) {
-      ctx.status(400);
+      ctx.status(404);
     }
   }
 }
