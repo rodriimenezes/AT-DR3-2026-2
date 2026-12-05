@@ -20,6 +20,34 @@ public class OficinasTestData {
     );
   }
 
+  public static Oficina createOficinaEmptyName() {
+    return new Oficina(
+        "",
+        "Mariana Almeida",
+        "2026-12-20",
+        "Artes Cênicas",
+        "Sala Multiúso - Centro Cultural",
+        "Técnicas de improvisação, presença de palco e jogos teatrais.",
+        14,
+        30.00,
+        "INSCRICOES_ABERTAS"
+    );
+  }
+
+  public static Oficina createOficinaNegativePrice() {
+    return new Oficina(
+        "Oficina de Teatro e Expressão Corporal",
+        "Mariana Almeida",
+        "2026-12-20",
+        "Artes Cênicas",
+        "Sala Multiúso - Centro Cultural",
+        "Técnicas de improvisação, presença de palco e jogos teatrais.",
+        14,
+        -30.00,
+        "INSCRICOES_ABERTAS"
+    );
+  }
+
   public static String toJSON(Oficina oficina) throws JsonProcessingException {
     return mapper.writeValueAsString(oficina);
   }
