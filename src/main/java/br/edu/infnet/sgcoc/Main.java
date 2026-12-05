@@ -17,7 +17,7 @@ public class Main {
 
   public static final int PORT = 8080;
 
-  static Javalin create(
+  public static Javalin create(
       OficinasRepository oficinasRepository
   ) {
 
