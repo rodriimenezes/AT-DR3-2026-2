@@ -1,3 +1,4 @@
+import br.edu.infnet.sgcoc.config.AppConfig;
 import br.edu.infnet.sgcoc.models.Oficina;
 import br.edu.infnet.sgcoc.repository.OficinaRepositoryInMemory;
 import br.edu.infnet.sgcoc.repository.OficinasRepository;
@@ -7,20 +8,25 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.javalin.Javalin;
 import io.javalin.testtools.JavalinTest;
 
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static br.edu.infnet.sgcoc.Main.create;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class OficinasControllerTest {
 
   private final String BASE_PATH = "/oficinas/";
+  private Javalin app;
+  private ObjectMapper mapper;
 
-  private final OficinasRepository oficinasRepository = new  OficinaRepositoryInMemory();
-  private final Javalin app = create(oficinasRepository);
-  private final ObjectMapper mapper = new ObjectMapper();
+  @BeforeEach
+  public void setUp() {
+    OficinasRepository oficinasRepository = new  OficinaRepositoryInMemory();
+    app = AppConfig.create(oficinasRepository);
+    mapper = new ObjectMapper();
+  }
 
   @Test
   public void shouldReturnNoContentStatusWhenGettingAllOficinas() {
